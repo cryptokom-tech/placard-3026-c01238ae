@@ -5,11 +5,14 @@ PLACARD = "Kitchen tongs, 2026, clicked twice by every owner upon being picked u
 
 
 def main() -> int:
-    if not PLACARD.strip() or len(PLACARD) > 280 or "\n" in PLACARD or "\r" in PLACARD:
+    text = PLACARD.strip()
+    if not text or len(text) > 280 or "\n" in text or "\r" in text:
+        return 1
+    if not text.endswith(".") or text.count(".") != 1:
         return 1
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(PLACARD)
+        f.write(text)
     return 0
 
 
